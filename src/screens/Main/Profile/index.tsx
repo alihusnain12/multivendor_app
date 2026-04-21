@@ -1,11 +1,18 @@
+import ScreenWrapper from "@/src/components/ScreenWrapper";
+import { useNavigation } from "@react-navigation/native";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Button, StyleSheet, Text } from "react-native";
 
 export default function Profile() {
+  const naviagtion = useNavigation();
   return (
-    <View>
+    <ScreenWrapper>
       <Text>Profile</Text>
-    </View>
+      <Button
+        title="Logout"
+        onPress={() => naviagtion.navigate("Auth" as never)}
+      />
+    </ScreenWrapper>
   );
 }
 
